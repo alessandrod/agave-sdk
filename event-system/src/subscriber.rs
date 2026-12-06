@@ -207,6 +207,11 @@ impl AvailableStream {
         self.0.type_name()
     }
 
+    /// The stream's payload schema, including every enum variant and its fields.
+    pub fn schema(&self) -> &RootSchema {
+        self.0.stream_schema()
+    }
+
     /// Attempts to connect to the stream with dynamic decoding of the messages.
     ///
     /// This method should be used over [`try_connect_typed`](Self::try_connect_typed) when you don't know what
